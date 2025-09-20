@@ -1,0 +1,37 @@
+{% extends 'accounts/base.html' %}
+{% block content%}
+    
+   <div class="card">
+    
+
+    <div class="card-body">
+        <i class="fa fa-user-circle" aria-hidden="true"></i> 
+        <strong> 
+            &nbsp; &nbsp;
+            {{record.customer_fullname}}
+        </strong>
+        <hr>
+
+        <p><strong>ID : </strong> {{record.id}}</p>
+        <p><strong>Customer Name : </strong> {{record.customer_fullname}}</p>
+        <p><strong>Address : </strong> {{record.address}}</p>
+        <p><strong>Email ID : </strong> {{record.email}}</p>
+        <p><strong>Phone Number : </strong> {{record.phone}}</p>
+        <p><strong>Date Of Birth : </strong> {{record.date_of_birth}}</p>
+       
+        
+        <p><strong>Account Creation Date : </strong> {{record.accountcreation_date}}</p>
+    </div>
+   </div>
+   <br>
+<a href="{% url 'dashboard' %}" class="btn btn-secondary"> Return &nbsp; <i class="fa fa-arrow-left" aria-hidden="true"></i></a>
+
+&nbsp;
+
+<a href="{% url 'update-record' record.id %}" class="btn btn-info"> Update Record  &nbsp; <i class="fa fa-plus" aria-hidden="true"></i></a>
+
+&nbsp;
+
+<a href="{% url 'delete-record' record.id %}" class="btn btn-danger"> Delete &nbsp; <i class="fa fa-minus-square" aria-hidden="true"></i></a>
+
+{% endblock %}
